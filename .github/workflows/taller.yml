@@ -1,0 +1,12 @@
+name: Taller Numero5
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * *"
+jobs:
+  salud:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run python -c "import vertebra_taller as v; print(len(v.PIEZAS), 'piezas en la vértebra')"
