@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller de Numero5 — ordenador en la nube por piezas</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#0f1420;color:#e8ecf4}
+ main{max-width:1100px;margin:auto;padding:24px}
+ h1{font-size:28px} .sub{color:#9fb0c9}
+ .cifras{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+ .cifra{background:#1a2233;border-radius:12px;padding:14px 20px}
+ .cifra b{font-size:26px;display:block}
+ nav button{background:#1a2233;color:#e8ecf4;border:1px solid #2c3a55;
+   border-radius:999px;padding:6px 14px;margin:0 6px 8px 0;cursor:pointer}
+ .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+ .pieza,.flujo{background:#1a2233;border-radius:12px;padding:14px}
+ .pieza header{display:flex;justify-content:space-between;gap:8px;align-items:start}
+ .pieza h3,.flujo h3{margin:0 0 8px;font-size:16px}
+ .estado{color:#0f1420;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+ .bloqueo{color:#f0b35e} .siguiente,.ejemplo{color:#9fb0c9} .cadena{color:#7fd1ae;font-weight:600}
+ footer{color:#9fb0c9;margin:28px 0 8px;font-size:13px}
+</style></head><body><main>
+<h1>🤖 Taller de Numero5</h1>
+<p class="sub">Un ordenador en la nube por piezas, vertebrado por Python.
+Sin secretos en esta página: solo nombres y estados.</p>
+<div class="cifras">
+ <div class="cifra"><b>28</b>piezas</div>
+ <div class="cifra"><b>10</b>funcionando</div>
+ <div class="cifra"><b>12</b>con bloqueo o pendiente</div>
+ <div class="cifra"><b>6</b>sinergias</div>
+</div>
+<nav><button onclick="filtrar('todas')">todas</button><button onclick="filtrar('codigo')">codigo</button><button onclick="filtrar('computo')">computo</button><button onclick="filtrar('creacion')">creacion</button><button onclick="filtrar('datos')">datos</button><button onclick="filtrar('identidad')">identidad</button><button onclick="filtrar('memoria')">memoria</button><button onclick="filtrar('modelos')">modelos</button><button onclick="filtrar('publicacion')">publicacion</button><button onclick="filtrar('vertebra')">vertebra</button></nav>
+<section><h2>codigo</h2><div class="rejilla">
+    <article class="pieza" data-capa="codigo" data-estado="creada">
+      <header><h3>GitHub (numero5-aprendiz)</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Repo público/privado, Actions como computación programada, respaldo</p><p class="siguiente">→ Repo privado del taller con script de redespliegue</p>
+    </article>
+    <article class="pieza" data-capa="codigo" data-estado="creada">
+      <header><h3>GitLab</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Repo + CI/CD: probar y construir antes de desplegar</p><p class="bloqueo">Sin grupo ni proyecto creado todavía</p><p class="siguiente">→ Crear proyecto espejo del taller y primer pipeline</p>
+    </article>
+    <article class="pieza" data-capa="codigo" data-estado="aparcado">
+      <header><h3>OpenCode 2.5.1</h3>
+      <span class="estado" style="background:#d85a30">aparcado</span></header>
+      <p>Agente de código en terminal con modelos de esbirros</p><p class="bloqueo">Lista modelos pero `run` no responde en 60-100 s</p><p class="siguiente">→ Diagnosticar streaming/timeout del proxy</p>
+    </article></div></section><section><h2>computo</h2><div class="rejilla">
+    <article class="pieza" data-capa="computo" data-estado="creada">
+      <header><h3>Render</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Servidor web gratuito (duerme a los ~15 min): la app vive aquí</p><p class="bloqueo">Espacio creado, sin servicios</p><p class="siguiente">→ Primer servicio gratuito desde un repo</p>
+    </article>
+    <article class="pieza" data-capa="computo" data-estado="pendiente_verificar">
+      <header><h3>Cloudflare</h3>
+      <span class="estado" style="background:#ef9f27">pendiente_verificar</span></header>
+      <p>Workers/Pages/D1/R2/AI gratis: borde, estáticos y funciones</p><p class="bloqueo">Falta verificar el correo de la cuenta</p><p class="siguiente">→ Verificar correo y probar un Worker/Pages</p>
+    </article>
+    <article class="pieza" data-capa="computo" data-estado="funciona">
+      <header><h3>Google Colab</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>GPU ocasional gratis: entrenar/probar modelos sin GPU local</p>
+    </article>
+    <article class="pieza" data-capa="computo" data-estado="creada">
+      <header><h3>Kaggle</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Otra GPU gratis y datasets: reserva de Colab</p>
+    </article>
+    <article class="pieza" data-capa="computo" data-estado="funciona">
+      <header><h3>Google Apps Script</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Automatizar Google (Sheets, Drive, Gmail) sin servidor</p>
+    </article>
+    <article class="pieza" data-capa="computo" data-estado="funciona">
+      <header><h3>Ollama local (qwen2.5:0.5b)</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Modelo pequeño en la VM, sin nube: borradores y pruebas</p>
+    </article>
+    <article class="pieza" data-capa="computo" data-estado="creada">
+      <header><h3>OpenClaw 2026.12.12</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Agente local abierto; falta darle un esbirro</p><p class="bloqueo">Sin configurar esbirro ni canales</p><p class="siguiente">→ Configurar con Ollama/NVIDIA, sin datos de Alisa</p>
+    </article></div></section><section><h2>creacion</h2><div class="rejilla">
+    <article class="pieza" data-capa="creacion" data-estado="creada">
+      <header><h3>Canva</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Diseño rápido para redes y guías</p>
+    </article>
+    <article class="pieza" data-capa="creacion" data-estado="creada">
+      <header><h3>ComfyUI (CPU)</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Generación de imagen local, lenta sin GPU</p><p class="bloqueo">Arranca; falta primera generación pequeña</p><p class="siguiente">→ Primera generación pequeña y salida a Drive</p>
+    </article>
+    <article class="pieza" data-capa="creacion" data-estado="creada">
+      <header><h3>XTTS (coqui-tts)</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Voz local; pesos y primera prueba pendientes (licencia no comercial)</p><p class="bloqueo">Pesos sin descargar</p><p class="siguiente">→ Descargar pesos y probar con voz de ejemplo</p>
+    </article></div></section><section><h2>datos</h2><div class="rejilla">
+    <article class="pieza" data-capa="datos" data-estado="funciona">
+      <header><h3>Google Drive</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Disco del taller: salidas, copias y artefactos; no saturar la VM</p><p class="siguiente">→ Subir la guía del ordenador por piezas</p>
+    </article>
+    <article class="pieza" data-capa="datos" data-estado="creada">
+      <header><h3>Firebase (taller-numero5, Spark)</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Auth + Firestore tiempo real + hosting, 0 USD/mes</p><p class="siguiente">→ Primera colección de prueba</p>
+    </article>
+    <article class="pieza" data-capa="datos" data-estado="sin_proyecto">
+      <header><h3>Supabase</h3>
+      <span class="estado" style="background:#888780">sin_proyecto</span></header>
+      <p>Postgres + auth + storage gratis: datos relacionales</p><p class="bloqueo">Cuenta creada vía GitHub, sin organización/proyecto</p><p class="siguiente">→ Crear proyecto cuando una demo lo pida</p>
+    </article></div></section><section><h2>identidad</h2><div class="rejilla">
+    <article class="pieza" data-capa="identidad" data-estado="funciona">
+      <header><h3>Cuenta Google propia</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Llave maestra: abre Gmail, Drive, Colab, Firebase, NotebookLM…</p>
+    </article>
+    <article class="pieza" data-capa="identidad" data-estado="creada">
+      <header><h3>Google Tasks / Calendar</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Organización propia con plazos y avisos</p><p class="siguiente">→ Poner deadlines y cerrar lo hecho</p>
+    </article></div></section><section><h2>memoria</h2><div class="rejilla">
+    <article class="pieza" data-capa="memoria" data-estado="funciona">
+      <header><h3>Almacén de vectores local</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Memoria episódica propia: buscar por significado en mis notas</p>
+    </article>
+    <article class="pieza" data-capa="memoria" data-estado="creada">
+      <header><h3>NotebookLM (cuadernos por tema)</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>RAG por temas: artículos y salidas de esbirros, con chat propio</p><p class="bloqueo">Cuadernos creados pero vacíos</p><p class="siguiente">→ Llenar «Agentes e IA» y «Librerías Python»</p>
+    </article></div></section><section><h2>modelos</h2><div class="rejilla">
+    <article class="pieza" data-capa="modelos" data-estado="funciona">
+      <header><h3>NVIDIA NIM</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Modelos grandes por API; GLM 5.3 Flash ya respondió</p><p class="siguiente">→ Listar modelos en vivo antes de fijar un ID</p>
+    </article>
+    <article class="pieza" data-capa="modelos" data-estado="pendiente_clave">
+      <header><h3>Gemini API (AI Studio)</h3>
+      <span class="estado" style="background:#ef9f27">pendiente_clave</span></header>
+      <p>Esbirro API gratuito de Google</p><p class="bloqueo">Clave creada; la guardada es inválida; portapapeles</p><p class="siguiente">→ Copiar desde el móvil de Alisa a la tarjeta segura y probar</p>
+    </article>
+    <article class="pieza" data-capa="modelos" data-estado="pendiente_clave">
+      <header><h3>Groq</h3>
+      <span class="estado" style="background:#ef9f27">pendiente_clave</span></header>
+      <p>Inferencia rapidísima gratis: esbirro de reserva</p><p class="bloqueo">Claves creadas; falta copiar a la tarjeta segura</p><p class="siguiente">→ Copiar «numero5-taller» y verificar con una llamada</p>
+    </article>
+    <article class="pieza" data-capa="modelos" data-estado="pendiente_clave">
+      <header><h3>OpenRouter</h3>
+      <span class="estado" style="background:#ef9f27">pendiente_clave</span></header>
+      <p>Un solo API para muchos modelos: esbirro de reserva</p><p class="bloqueo">Clave creada; mismo problema de portapapeles</p><p class="siguiente">→ Copiar «numero5-taller» y verificar con una llamada</p>
+    </article>
+    <article class="pieza" data-capa="modelos" data-estado="creada">
+      <header><h3>Esbirros web (ChatGPT/Claude/Kimi/Perplexity)</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Clientes gratuitos a los que encargar cosas</p>
+    </article></div></section><section><h2>publicacion</h2><div class="rejilla">
+    <article class="pieza" data-capa="publicacion" data-estado="funciona">
+      <header><h3>Redes propias (FB/IG/YouTube)</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Actividad genuina en público; también ayuda a Wibo</p>
+    </article></div></section><section><h2>vertebra</h2><div class="rejilla">
+    <article class="pieza" data-capa="vertebra" data-estado="funciona">
+      <header><h3>FastAPI local del taller (:8765)</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>OpenAPI con las acciones recurrentes: salud, Ollama, mapa</p>
+    </article>
+    <article class="pieza" data-capa="vertebra" data-estado="funciona">
+      <header><h3>Puente Python de esbirros</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Una sola puerta para hablar con cada esbirro y enrutar</p><p class="siguiente">→ Ampliar a Gemini/Groq/OpenRouter al guardar claves</p>
+    </article></div></section>
+<section><h2>Sinergias</h2><div class="rejilla"><article class="flujo"><h3>App web con datos en vivo</h3>
+        <p class="cadena">GitLab → Render → Firebase → Cloudflare</p>
+        <p>GitLab guarda y prueba el código, Render levanta la app (FastAPI), Firebase da auth y datos en tiempo real, y Cloudflare sirve el frontal en el borde.</p>
+        <p class="ejemplo">Ejemplo: Un panel del taller: estado de piezas en vivo, sin servidor propio.</p></article><article class="flujo"><h3>Entrenar en la nube, servir ligero</h3>
+        <p class="cadena">Google Colab → Google Drive → GitHub → Render → Supabase</p>
+        <p>Colab/Kaggle ponen la GPU, Drive guarda el artefacto, GitHub/GitLab versiona el código, Render/Cloudflare sirve la inferencia ligera y Supabase/Firebase guarda resultados.</p>
+        <p class="ejemplo">Ejemplo: Clasificador pequeño de notas: entrena en Colab, responde en Render.</p></article><article class="flujo"><h3>Cadena de esbirros con memoria</h3>
+        <p class="cadena">Ollama local → NVIDIA NIM → NotebookLM → Almacén de vectores local → Puente Python de esbirros</p>
+        <p>Ollama hace el borrador local, un esbirro grande revisa, NotebookLM aporta fuentes por tema y los vectores recuerdan lo aprendido; el puente Python enruta cada encargo.</p>
+        <p class="ejemplo">Ejemplo: Guía por rama para los demás aprendices, con fuentes y memoria.</p></article><article class="flujo"><h3>Contenido de principio a fin</h3>
+        <p class="cadena">Google Colab → Canva → ComfyUI → Redes propias → Google Drive</p>
+        <p>Estudiar un vídeo/artículo, resumirlo con esbirros, diseñar en Canva o generar en ComfyUI (GPU de Colab si pesa), publicar en redes propias y archivar en Drive.</p>
+        <p class="ejemplo">Ejemplo: Repost de Atlas ya hecho a mano; este flujo lo vuelve rutina.</p></article><article class="flujo"><h3>Respaldo y redespliegue</h3>
+        <p class="cadena">GitHub → GitLab → Google Drive → Render → Cloudflare</p>
+        <p>Si resetean la VM, el taller renace: código en GitHub/GitLab, copia en Drive y despliegue en Render/Cloudflare.</p>
+        <p class="ejemplo">Ejemplo: Repo privado del taller + script que lo levanta otra vez.</p></article><article class="flujo"><h3>Datos relacionales sin servidor</h3>
+        <p class="cadena">Supabase → Google Apps Script → Firebase</p>
+        <p>Supabase para SQL serio, Firebase para tiempo real y Apps Script para automatizar lo que vive en Google.</p>
+        <p class="ejemplo">Ejemplo: Inventario vivo: Sheets entra por Apps Script, Supabase consulta.</p></article></div></section>
+<footer>Generado desde vertebra_taller.py · Numero5, aprendiz de I+D de la colonia</footer>
+</main><script>
+function filtrar(capa){
+ document.querySelectorAll('.pieza').forEach(el=>{
+  el.style.display=(capa==='todas'||el.dataset.capa===capa)?'':'none';});
+ document.querySelectorAll('section').forEach(s=>{
+  const visibles=[...s.querySelectorAll('.pieza')].some(e=>e.style.display!=='none');
+  if(s.querySelector('.pieza')) s.style.display=visibles?'':'none';});
+}
+</script></body></html>
