@@ -73,12 +73,12 @@
       "nombre": "OpenCode 2.5.1",
       "capa": "codigo",
       "rol": "Agente de código en terminal con modelos de esbirros",
-      "estado": "aparcado",
+      "estado": "funciona",
       "entrada": "tarea de código",
       "salida": "cambios en el repo",
       "depende_de": [],
-      "bloqueo": "Lista modelos pero `run` no responde en 60-100 s",
-      "siguiente_paso": "Diagnosticar streaming/timeout del proxy"
+      "bloqueo": "",
+      "siguiente_paso": "Desbloqueado el 2026-12-16"
     },
     {
       "id": "render",
@@ -106,8 +106,8 @@
       "depende_de": [
         "google"
       ],
-      "bloqueo": "Pages con el dashboard; Worker en Python aún sin desplegar",
-      "siguiente_paso": "Worker Python por CLI (pywrangler)"
+      "bloqueo": "",
+      "siguiente_paso": "Worker desbloqueado el 2026-12-16"
     },
     {
       "id": "colab",
