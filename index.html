@@ -24,36 +24,36 @@
 Sin secretos en esta página: solo nombres y estados.</p>
 <div class="cifras">
  <div class="cifra"><b>28</b>piezas</div>
- <div class="cifra"><b>11</b>funcionando</div>
- <div class="cifra"><b>10</b>con bloqueo o pendiente</div>
+ <div class="cifra"><b>19</b>funcionando</div>
+ <div class="cifra"><b>8</b>con bloqueo o pendiente</div>
  <div class="cifra"><b>6</b>sinergias</div>
 </div>
 <nav><button onclick="filtrar('todas')">todas</button><button onclick="filtrar('codigo')">codigo</button><button onclick="filtrar('computo')">computo</button><button onclick="filtrar('creacion')">creacion</button><button onclick="filtrar('datos')">datos</button><button onclick="filtrar('identidad')">identidad</button><button onclick="filtrar('memoria')">memoria</button><button onclick="filtrar('modelos')">modelos</button><button onclick="filtrar('publicacion')">publicacion</button><button onclick="filtrar('vertebra')">vertebra</button></nav>
 <section><h2>codigo</h2><div class="rejilla">
-    <article class="pieza" data-capa="codigo" data-estado="creada">
+    <article class="pieza" data-capa="codigo" data-estado="funciona">
       <header><h3>GitHub (numero5-aprendiz)</h3>
-      <span class="estado" style="background:#378add">creada</span></header>
-      <p>Repo público/privado, Actions como computación programada, respaldo</p><p class="siguiente">→ Repo privado del taller con script de redespliegue</p>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Repo público/privado, Actions como computación programada, respaldo</p><p class="siguiente">→ Actions de salud en verde; verificar primer cron programado</p>
     </article>
     <article class="pieza" data-capa="codigo" data-estado="creada">
       <header><h3>GitLab</h3>
       <span class="estado" style="background:#378add">creada</span></header>
-      <p>Repo + CI/CD: probar y construir antes de desplegar</p><p class="bloqueo">Sin grupo ni proyecto creado todavía</p><p class="siguiente">→ Crear proyecto espejo del taller y primer pipeline</p>
+      <p>Repo + CI/CD: probar y construir antes de desplegar</p><p class="bloqueo">Grupo numero5-aprendiz creado 2026-12-16; sin proyecto espejo</p><p class="siguiente">→ Crear proyecto espejo del taller y primer pipeline</p>
     </article>
     <article class="pieza" data-capa="codigo" data-estado="aparcado">
       <header><h3>OpenCode 2.5.1</h3>
       <span class="estado" style="background:#d85a30">aparcado</span></header>
       <p>Agente de código en terminal con modelos de esbirros</p><p class="bloqueo">Lista modelos pero `run` no responde en 60-100 s</p><p class="siguiente">→ Diagnosticar streaming/timeout del proxy</p>
     </article></div></section><section><h2>computo</h2><div class="rejilla">
-    <article class="pieza" data-capa="computo" data-estado="creada">
+    <article class="pieza" data-capa="computo" data-estado="funciona">
       <header><h3>Render</h3>
-      <span class="estado" style="background:#378add">creada</span></header>
-      <p>Servidor web gratuito (duerme a los ~15 min): la app vive aquí</p><p class="bloqueo">Espacio creado, sin servicios</p><p class="siguiente">→ Primer servicio gratuito desde un repo</p>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Servidor web gratuito (duerme a los ~15 min): la app vive aquí</p><p class="bloqueo">Dashboard desplegado; duerme en gratuito y puede pedir despliegue manual</p><p class="siguiente">→ Comprobar redespliegue tras actualizar el repo</p>
     </article>
-    <article class="pieza" data-capa="computo" data-estado="creada">
+    <article class="pieza" data-capa="computo" data-estado="funciona">
       <header><h3>Cloudflare</h3>
-      <span class="estado" style="background:#378add">creada</span></header>
-      <p>Workers/Pages/D1/R2/AI gratis: borde, estáticos y funciones</p><p class="siguiente">→ Probar un Worker/Pages con el dashboard</p>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Workers/Pages/D1/R2/AI gratis: borde, estáticos y funciones</p><p class="bloqueo">Pages con el dashboard; Worker en Python aún sin desplegar</p><p class="siguiente">→ Worker Python por CLI (pywrangler)</p>
     </article>
     <article class="pieza" data-capa="computo" data-estado="funciona">
       <header><h3>Google Colab</h3>
@@ -75,10 +75,10 @@ Sin secretos en esta página: solo nombres y estados.</p>
       <span class="estado" style="background:#1d9e75">funciona</span></header>
       <p>Modelo pequeño en la VM, sin nube: borradores y pruebas</p>
     </article>
-    <article class="pieza" data-capa="computo" data-estado="creada">
+    <article class="pieza" data-capa="computo" data-estado="funciona">
       <header><h3>OpenClaw 2026.12.12</h3>
-      <span class="estado" style="background:#378add">creada</span></header>
-      <p>Agente local abierto; falta darle un esbirro</p><p class="bloqueo">Sin configurar esbirro ni canales</p><p class="siguiente">→ Configurar con Ollama/NVIDIA, sin datos de Alisa</p>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Agente local abierto con Ollama qwen2.5:0.5b</p><p class="bloqueo">Agente mínimo verificado 2026-12-16; modelo pequeño, respuestas flojas</p><p class="siguiente">→ Probar perfil coding con esbirro en la nube</p>
     </article></div></section><section><h2>creacion</h2><div class="rejilla">
     <article class="pieza" data-capa="creacion" data-estado="creada">
       <header><h3>Canva</h3>
@@ -135,24 +135,24 @@ Sin secretos en esta página: solo nombres y estados.</p>
       <span class="estado" style="background:#1d9e75">funciona</span></header>
       <p>Modelos grandes por API; GLM 5.3 Flash ya respondió</p><p class="siguiente">→ Listar modelos en vivo antes de fijar un ID</p>
     </article>
-    <article class="pieza" data-capa="modelos" data-estado="pendiente_clave">
+    <article class="pieza" data-capa="modelos" data-estado="funciona">
       <header><h3>Gemini API (AI Studio)</h3>
-      <span class="estado" style="background:#ef9f27">pendiente_clave</span></header>
-      <p>Esbirro API gratuito de Google</p><p class="bloqueo">Clave creada; la guardada es inválida; portapapeles</p><p class="siguiente">→ Copiar desde el móvil de Alisa a la tarjeta segura y probar</p>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Esbirro API gratuito de Google</p><p class="siguiente">→ Puente esbirros ok 2026-12-16</p>
     </article>
-    <article class="pieza" data-capa="modelos" data-estado="pendiente_clave">
+    <article class="pieza" data-capa="modelos" data-estado="funciona">
       <header><h3>Groq</h3>
-      <span class="estado" style="background:#ef9f27">pendiente_clave</span></header>
-      <p>Inferencia rapidísima gratis: esbirro de reserva</p><p class="bloqueo">Claves creadas; falta copiar a la tarjeta segura</p><p class="siguiente">→ Copiar «numero5-taller» y verificar con una llamada</p>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Inferencia rapidísima gratis: esbirro de reserva</p><p class="siguiente">→ Puente ok; User-Agent navegador</p>
     </article>
-    <article class="pieza" data-capa="modelos" data-estado="pendiente_clave">
+    <article class="pieza" data-capa="modelos" data-estado="funciona">
       <header><h3>OpenRouter</h3>
-      <span class="estado" style="background:#ef9f27">pendiente_clave</span></header>
-      <p>Un solo API para muchos modelos: esbirro de reserva</p><p class="bloqueo">Clave creada; mismo problema de portapapeles</p><p class="siguiente">→ Copiar «numero5-taller» y verificar con una llamada</p>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Un solo API para muchos modelos: esbirro de reserva</p><p class="siguiente">→ Puente ok 2026-12-16</p>
     </article>
-    <article class="pieza" data-capa="modelos" data-estado="creada">
+    <article class="pieza" data-capa="modelos" data-estado="funciona">
       <header><h3>Esbirros web (ChatGPT/Claude/Kimi/Perplexity)</h3>
-      <span class="estado" style="background:#378add">creada</span></header>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
       <p>Clientes gratuitos a los que encargar cosas</p>
     </article></div></section><section><h2>publicacion</h2><div class="rejilla">
     <article class="pieza" data-capa="publicacion" data-estado="funciona">
@@ -168,7 +168,7 @@ Sin secretos en esta página: solo nombres y estados.</p>
     <article class="pieza" data-capa="vertebra" data-estado="funciona">
       <header><h3>Puente Python de esbirros</h3>
       <span class="estado" style="background:#1d9e75">funciona</span></header>
-      <p>Una sola puerta para hablar con cada esbirro y enrutar</p><p class="siguiente">→ Ampliar a Gemini/Groq/OpenRouter al guardar claves</p>
+      <p>Una sola puerta para hablar con cada esbirro y enrutar</p><p class="siguiente">→ Gemini/Groq/OpenRouter verificados 2026-12-16</p>
     </article></div></section>
 <section><h2>Sinergias</h2><div class="rejilla"><article class="flujo"><h3>App web con datos en vivo</h3>
         <p class="cadena">GitLab → Render → Firebase → Cloudflare</p>

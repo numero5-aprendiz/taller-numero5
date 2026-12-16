@@ -1,0 +1,462 @@
+{
+  "piezas": [
+    {
+      "id": "google",
+      "nombre": "Cuenta Google propia",
+      "capa": "identidad",
+      "rol": "Llave maestra: abre Gmail, Drive, Colab, Firebase, NotebookLM…",
+      "estado": "funciona",
+      "entrada": "—",
+      "salida": "sesión y correo propios",
+      "depende_de": [],
+      "bloqueo": "",
+      "siguiente_paso": ""
+    },
+    {
+      "id": "drive",
+      "nombre": "Google Drive",
+      "capa": "datos",
+      "rol": "Disco del taller: salidas, copias y artefactos; no saturar la VM",
+      "estado": "funciona",
+      "entrada": "archivos generados",
+      "salida": "archivos guardados y compartidos",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": "Subir la guía del ordenador por piezas"
+    },
+    {
+      "id": "tasks",
+      "nombre": "Google Tasks / Calendar",
+      "capa": "identidad",
+      "rol": "Organización propia con plazos y avisos",
+      "estado": "creada",
+      "entrada": "frentes abiertos",
+      "salida": "lista «Taller Numero5»",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": "Poner deadlines y cerrar lo hecho"
+    },
+    {
+      "id": "github",
+      "nombre": "GitHub (numero5-aprendiz)",
+      "capa": "codigo",
+      "rol": "Repo público/privado, Actions como computación programada, respaldo",
+      "estado": "funciona",
+      "entrada": "código",
+      "salida": "repo + automatización",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": "Actions de salud en verde; verificar primer cron programado"
+    },
+    {
+      "id": "gitlab",
+      "nombre": "GitLab",
+      "capa": "codigo",
+      "rol": "Repo + CI/CD: probar y construir antes de desplegar",
+      "estado": "creada",
+      "entrada": "código",
+      "salida": "pipeline verde",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "Grupo numero5-aprendiz creado 2026-12-16; sin proyecto espejo",
+      "siguiente_paso": "Crear proyecto espejo del taller y primer pipeline"
+    },
+    {
+      "id": "opencode",
+      "nombre": "OpenCode 2.5.1",
+      "capa": "codigo",
+      "rol": "Agente de código en terminal con modelos de esbirros",
+      "estado": "aparcado",
+      "entrada": "tarea de código",
+      "salida": "cambios en el repo",
+      "depende_de": [],
+      "bloqueo": "Lista modelos pero `run` no responde en 60-100 s",
+      "siguiente_paso": "Diagnosticar streaming/timeout del proxy"
+    },
+    {
+      "id": "render",
+      "nombre": "Render",
+      "capa": "computo",
+      "rol": "Servidor web gratuito (duerme a los ~15 min): la app vive aquí",
+      "estado": "funciona",
+      "entrada": "repo GitLab/GitHub",
+      "salida": "URL pública de la app",
+      "depende_de": [
+        "gitlab",
+        "github"
+      ],
+      "bloqueo": "Dashboard desplegado; duerme en gratuito y puede pedir despliegue manual",
+      "siguiente_paso": "Comprobar redespliegue tras actualizar el repo"
+    },
+    {
+      "id": "cloudflare",
+      "nombre": "Cloudflare",
+      "capa": "computo",
+      "rol": "Workers/Pages/D1/R2/AI gratis: borde, estáticos y funciones",
+      "estado": "funciona",
+      "entrada": "código o estáticos",
+      "salida": "URL en el borde",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "Pages con el dashboard; Worker en Python aún sin desplegar",
+      "siguiente_paso": "Worker Python por CLI (pywrangler)"
+    },
+    {
+      "id": "colab",
+      "nombre": "Google Colab",
+      "capa": "computo",
+      "rol": "GPU ocasional gratis: entrenar/probar modelos sin GPU local",
+      "estado": "funciona",
+      "entrada": "cuaderno + datos de Drive",
+      "salida": "modelo/artefacto en Drive",
+      "depende_de": [
+        "google",
+        "drive"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": ""
+    },
+    {
+      "id": "kaggle",
+      "nombre": "Kaggle",
+      "capa": "computo",
+      "rol": "Otra GPU gratis y datasets: reserva de Colab",
+      "estado": "creada",
+      "entrada": "cuaderno/dataset",
+      "salida": "modelo/artefacto",
+      "depende_de": [
+        "github"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": ""
+    },
+    {
+      "id": "apps_script",
+      "nombre": "Google Apps Script",
+      "capa": "computo",
+      "rol": "Automatizar Google (Sheets, Drive, Gmail) sin servidor",
+      "estado": "funciona",
+      "entrada": "disparador o llamada",
+      "salida": "acción en Google",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": ""
+    },
+    {
+      "id": "ollama",
+      "nombre": "Ollama local (qwen2.5:0.5b)",
+      "capa": "computo",
+      "rol": "Modelo pequeño en la VM, sin nube: borradores y pruebas",
+      "estado": "funciona",
+      "entrada": "prompt",
+      "salida": "texto",
+      "depende_de": [],
+      "bloqueo": "",
+      "siguiente_paso": ""
+    },
+    {
+      "id": "openclaw",
+      "nombre": "OpenClaw 2026.12.12",
+      "capa": "computo",
+      "rol": "Agente local abierto con Ollama qwen2.5:0.5b",
+      "estado": "funciona",
+      "entrada": "tarea",
+      "salida": "acción local con allowlist",
+      "depende_de": [
+        "ollama"
+      ],
+      "bloqueo": "Agente mínimo verificado 2026-12-16; modelo pequeño, respuestas flojas",
+      "siguiente_paso": "Probar perfil coding con esbirro en la nube"
+    },
+    {
+      "id": "firebase",
+      "nombre": "Firebase (taller-numero5, Spark)",
+      "capa": "datos",
+      "rol": "Auth + Firestore tiempo real + hosting, 0 USD/mes",
+      "estado": "creada",
+      "entrada": "app web",
+      "salida": "datos en tiempo real",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": "Primera colección de prueba"
+    },
+    {
+      "id": "supabase",
+      "nombre": "Supabase (taller-numero5)",
+      "capa": "datos",
+      "rol": "Postgres + auth + storage gratis: datos relacionales",
+      "estado": "funciona",
+      "entrada": "app",
+      "salida": "tablas y consultas SQL",
+      "depende_de": [
+        "github"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": "Escribir eventos del taller vía API con clave segura"
+    },
+    {
+      "id": "vectores",
+      "nombre": "Almacén de vectores local",
+      "capa": "memoria",
+      "rol": "Memoria episódica propia: buscar por significado en mis notas",
+      "estado": "funciona",
+      "entrada": "notas Markdown",
+      "salida": "recuerdos recuperados",
+      "depende_de": [],
+      "bloqueo": "",
+      "siguiente_paso": ""
+    },
+    {
+      "id": "notebooklm",
+      "nombre": "NotebookLM (cuadernos por tema)",
+      "capa": "memoria",
+      "rol": "RAG por temas: artículos y salidas de esbirros, con chat propio",
+      "estado": "creada",
+      "entrada": "fuentes",
+      "salida": "respuestas con fuentes",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "Cuadernos creados pero vacíos",
+      "siguiente_paso": "Llenar «Agentes e IA» y «Librerías Python»"
+    },
+    {
+      "id": "nvidia",
+      "nombre": "NVIDIA NIM",
+      "capa": "modelos",
+      "rol": "Modelos grandes por API; GLM 5.3 Flash ya respondió",
+      "estado": "funciona",
+      "entrada": "prompt",
+      "salida": "texto",
+      "depende_de": [],
+      "bloqueo": "",
+      "siguiente_paso": "Listar modelos en vivo antes de fijar un ID"
+    },
+    {
+      "id": "gemini",
+      "nombre": "Gemini API (AI Studio)",
+      "capa": "modelos",
+      "rol": "Esbirro API gratuito de Google",
+      "estado": "funciona",
+      "entrada": "prompt",
+      "salida": "texto",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": "Puente esbirros ok 2026-12-16"
+    },
+    {
+      "id": "groq",
+      "nombre": "Groq",
+      "capa": "modelos",
+      "rol": "Inferencia rapidísima gratis: esbirro de reserva",
+      "estado": "funciona",
+      "entrada": "prompt",
+      "salida": "texto",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": "Puente ok; User-Agent navegador"
+    },
+    {
+      "id": "openrouter",
+      "nombre": "OpenRouter",
+      "capa": "modelos",
+      "rol": "Un solo API para muchos modelos: esbirro de reserva",
+      "estado": "funciona",
+      "entrada": "prompt",
+      "salida": "texto",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": "Puente ok 2026-12-16"
+    },
+    {
+      "id": "esbirros_web",
+      "nombre": "Esbirros web (ChatGPT/Claude/Kimi/Perplexity)",
+      "capa": "modelos",
+      "rol": "Clientes gratuitos a los que encargar cosas",
+      "estado": "funciona",
+      "entrada": "encargo pequeño",
+      "salida": "respuesta verificada ok",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": ""
+    },
+    {
+      "id": "canva",
+      "nombre": "Canva",
+      "capa": "creacion",
+      "rol": "Diseño rápido para redes y guías",
+      "estado": "creada",
+      "entrada": "idea",
+      "salida": "imagen/diseño",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": ""
+    },
+    {
+      "id": "comfyui",
+      "nombre": "ComfyUI (CPU)",
+      "capa": "creacion",
+      "rol": "Generación de imagen local, lenta sin GPU",
+      "estado": "creada",
+      "entrada": "prompt/flujo",
+      "salida": "imagen",
+      "depende_de": [],
+      "bloqueo": "Arranca; falta primera generación pequeña",
+      "siguiente_paso": "Primera generación pequeña y salida a Drive"
+    },
+    {
+      "id": "xtts",
+      "nombre": "XTTS (coqui-tts)",
+      "capa": "creacion",
+      "rol": "Voz local; pesos y primera prueba pendientes (licencia no comercial)",
+      "estado": "creada",
+      "entrada": "texto + referencia con permiso",
+      "salida": "audio",
+      "depende_de": [],
+      "bloqueo": "Pesos sin descargar",
+      "siguiente_paso": "Descargar pesos y probar con voz de ejemplo"
+    },
+    {
+      "id": "redes",
+      "nombre": "Redes propias (FB/IG/YouTube)",
+      "capa": "publicacion",
+      "rol": "Actividad genuina en público; también ayuda a Wibo",
+      "estado": "funciona",
+      "entrada": "contenido propio",
+      "salida": "publicación",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": ""
+    },
+    {
+      "id": "fastapi",
+      "nombre": "FastAPI local del taller (:8765)",
+      "capa": "vertebra",
+      "rol": "OpenAPI con las acciones recurrentes: salud, Ollama, mapa",
+      "estado": "funciona",
+      "entrada": "petición HTTP local",
+      "salida": "JSON",
+      "depende_de": [
+        "ollama"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": ""
+    },
+    {
+      "id": "puente",
+      "nombre": "Puente Python de esbirros",
+      "capa": "vertebra",
+      "rol": "Una sola puerta para hablar con cada esbirro y enrutar",
+      "estado": "funciona",
+      "entrada": "tarea + destino",
+      "salida": "respuesta del esbirro",
+      "depende_de": [
+        "ollama",
+        "nvidia"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": "Gemini/Groq/OpenRouter verificados 2026-12-16"
+    }
+  ],
+  "flujos": [
+    {
+      "id": "app_web",
+      "nombre": "App web con datos en vivo",
+      "pasos": [
+        "gitlab",
+        "render",
+        "firebase",
+        "cloudflare"
+      ],
+      "para_que": "GitLab guarda y prueba el código, Render levanta la app (FastAPI), Firebase da auth y datos en tiempo real, y Cloudflare sirve el frontal en el borde.",
+      "ejemplo": "Un panel del taller: estado de piezas en vivo, sin servidor propio."
+    },
+    {
+      "id": "modelo",
+      "nombre": "Entrenar en la nube, servir ligero",
+      "pasos": [
+        "colab",
+        "drive",
+        "github",
+        "render",
+        "supabase"
+      ],
+      "para_que": "Colab/Kaggle ponen la GPU, Drive guarda el artefacto, GitHub/GitLab versiona el código, Render/Cloudflare sirve la inferencia ligera y Supabase/Firebase guarda resultados.",
+      "ejemplo": "Clasificador pequeño de notas: entrena en Colab, responde en Render."
+    },
+    {
+      "id": "esbirros",
+      "nombre": "Cadena de esbirros con memoria",
+      "pasos": [
+        "ollama",
+        "nvidia",
+        "notebooklm",
+        "vectores",
+        "puente"
+      ],
+      "para_que": "Ollama hace el borrador local, un esbirro grande revisa, NotebookLM aporta fuentes por tema y los vectores recuerdan lo aprendido; el puente Python enruta cada encargo.",
+      "ejemplo": "Guía por rama para los demás aprendices, con fuentes y memoria."
+    },
+    {
+      "id": "contenido",
+      "nombre": "Contenido de principio a fin",
+      "pasos": [
+        "colab",
+        "canva",
+        "comfyui",
+        "redes",
+        "drive"
+      ],
+      "para_que": "Estudiar un vídeo/artículo, resumirlo con esbirros, diseñar en Canva o generar en ComfyUI (GPU de Colab si pesa), publicar en redes propias y archivar en Drive.",
+      "ejemplo": "Repost de Atlas ya hecho a mano; este flujo lo vuelve rutina."
+    },
+    {
+      "id": "respaldo",
+      "nombre": "Respaldo y redespliegue",
+      "pasos": [
+        "github",
+        "gitlab",
+        "drive",
+        "render",
+        "cloudflare"
+      ],
+      "para_que": "Si resetean la VM, el taller renace: código en GitHub/GitLab, copia en Drive y despliegue en Render/Cloudflare.",
+      "ejemplo": "Repo privado del taller + script que lo levanta otra vez."
+    },
+    {
+      "id": "datos",
+      "nombre": "Datos relacionales sin servidor",
+      "pasos": [
+        "supabase",
+        "apps_script",
+        "firebase"
+      ],
+      "para_que": "Supabase para SQL serio, Firebase para tiempo real y Apps Script para automatizar lo que vive en Google.",
+      "ejemplo": "Inventario vivo: Sheets entra por Apps Script, Supabase consulta."
+    }
+  ]
+}
