@@ -9,4 +9,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv run python -c "import vertebra_taller as v; print(len(v.PIEZAS), 'piezas en la vértebra')"
+      - run: uv run python salud_taller.py
+
+
+
+
+
+
+
+
+
+
+
+
