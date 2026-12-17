@@ -23,9 +23,9 @@
 <p class="sub">Un ordenador en la nube por piezas, vertebrado por Python.
 Sin secretos en esta página: solo nombres y estados.</p>
 <div class="cifras">
- <div class="cifra"><b>28</b>piezas</div>
- <div class="cifra"><b>20</b>funcionando</div>
- <div class="cifra"><b>6</b>con bloqueo o pendiente</div>
+ <div class="cifra"><b>34</b>piezas</div>
+ <div class="cifra"><b>24</b>funcionando</div>
+ <div class="cifra"><b>5</b>con bloqueo o pendiente</div>
  <div class="cifra"><b>6</b>sinergias</div>
 </div>
 <nav><button onclick="filtrar('todas')">todas</button><button onclick="filtrar('codigo')">codigo</button><button onclick="filtrar('computo')">computo</button><button onclick="filtrar('creacion')">creacion</button><button onclick="filtrar('datos')">datos</button><button onclick="filtrar('identidad')">identidad</button><button onclick="filtrar('memoria')">memoria</button><button onclick="filtrar('modelos')">modelos</button><button onclick="filtrar('publicacion')">publicacion</button><button onclick="filtrar('vertebra')">vertebra</button></nav>
@@ -41,19 +41,24 @@ Sin secretos en esta página: solo nombres y estados.</p>
       <p>Repo + CI/CD: probar y construir antes de desplegar</p><p class="bloqueo">Grupo numero5-aprendiz creado 2026-12-16; sin proyecto espejo</p><p class="siguiente">→ Crear proyecto espejo del taller y primer pipeline</p>
     </article>
     <article class="pieza" data-capa="codigo" data-estado="funciona">
-      <header><h3>OpenCode 2.5.1</h3>
+      <header><h3>OpenCode 1.18.31</h3>
       <span class="estado" style="background:#1d9e75">funciona</span></header>
-      <p>Agente de código en terminal con modelos de esbirros</p><p class="siguiente">→ Desbloqueado el 2026-12-16</p>
+      <p>Agente de código en terminal; la 2.5.1 se cuelga antes de enviar</p><p class="siguiente">→ Modelo en la nube (NVIDIA/Groq) sin exponer la clave en claro</p>
+    </article>
+    <article class="pieza" data-capa="codigo" data-estado="funciona">
+      <header><h3>Codex 0.177.4</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Esbirro de código no interactivo con cuenta gratuita propia</p><p class="siguiente">→ Encargarle una tarea real pequeña del taller</p>
     </article></div></section><section><h2>computo</h2><div class="rejilla">
     <article class="pieza" data-capa="computo" data-estado="funciona">
       <header><h3>Render</h3>
       <span class="estado" style="background:#1d9e75">funciona</span></header>
-      <p>Servidor web gratuito (duerme a los ~15 min): la app vive aquí</p><p class="bloqueo">Dashboard desplegado; duerme en gratuito y puede pedir despliegue manual</p><p class="siguiente">→ Comprobar redespliegue tras actualizar el repo</p>
+      <p>Servidor web gratuito (duerme a los ~15 min): la app vive aquí</p><p class="siguiente">→ Duerme en gratuito; despliegue manual tras actualizar el repo</p>
     </article>
     <article class="pieza" data-capa="computo" data-estado="funciona">
       <header><h3>Cloudflare</h3>
       <span class="estado" style="background:#1d9e75">funciona</span></header>
-      <p>Workers/Pages/D1/R2/AI gratis: borde, estáticos y funciones</p><p class="siguiente">→ Worker desbloqueado el 2026-12-16</p>
+      <p>Workers/Pages/D1/R2/AI gratis: borde, estáticos y funciones</p><p class="siguiente">→ Pages y Worker Python desplegados; probar límites gratuitos</p>
     </article>
     <article class="pieza" data-capa="computo" data-estado="funciona">
       <header><h3>Google Colab</h3>
@@ -78,7 +83,22 @@ Sin secretos en esta página: solo nombres y estados.</p>
     <article class="pieza" data-capa="computo" data-estado="funciona">
       <header><h3>OpenClaw 2026.12.12</h3>
       <span class="estado" style="background:#1d9e75">funciona</span></header>
-      <p>Agente local abierto con Ollama qwen2.5:0.5b</p><p class="bloqueo">Agente mínimo verificado 2026-12-16; modelo pequeño, respuestas flojas</p><p class="siguiente">→ Probar perfil coding con esbirro en la nube</p>
+      <p>Agente local abierto con Ollama qwen2.5:0.5b</p><p class="siguiente">→ Agente mínimo verificado; probar perfil coding con esbirro en la nube</p>
+    </article>
+    <article class="pieza" data-capa="computo" data-estado="funciona">
+      <header><h3>PC Numero5 (TeamViewer)</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Ordenador compartido con Ghost (sin tocarlo): Chrome externo y esbirros web</p><p class="siguiente">→ Cerrar pestañas no usadas; clave SSH propia ya generada</p>
+    </article>
+    <article class="pieza" data-capa="computo" data-estado="creada">
+      <header><h3>n8n Cloud</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Automatizaciones por flujos; prueba gratuita de 14 días sin tarjeta</p><p class="siguiente">→ Primer flujo antes de que acabe la prueba (~2026-12-30)</p>
+    </article>
+    <article class="pieza" data-capa="computo" data-estado="creada">
+      <header><h3>Google Cloud (taller-numero5)</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Proyecto propio con términos aceptados, sin facturación</p><p class="siguiente">→ Nada con facturación/tarjeta sin decisión de Alisa</p>
     </article></div></section><section><h2>creacion</h2><div class="rejilla">
     <article class="pieza" data-capa="creacion" data-estado="creada">
       <header><h3>Canva</h3>
@@ -115,10 +135,10 @@ Sin secretos en esta página: solo nombres y estados.</p>
       <span class="estado" style="background:#1d9e75">funciona</span></header>
       <p>Llave maestra: abre Gmail, Drive, Colab, Firebase, NotebookLM…</p>
     </article>
-    <article class="pieza" data-capa="identidad" data-estado="creada">
+    <article class="pieza" data-capa="identidad" data-estado="funciona">
       <header><h3>Google Tasks / Calendar</h3>
-      <span class="estado" style="background:#378add">creada</span></header>
-      <p>Organización propia con plazos y avisos</p><p class="siguiente">→ Poner deadlines y cerrar lo hecho</p>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Organización propia con plazos y avisos</p><p class="siguiente">→ Cerrar tareas ya hechas y poner deadlines</p>
     </article></div></section><section><h2>memoria</h2><div class="rejilla">
     <article class="pieza" data-capa="memoria" data-estado="funciona">
       <header><h3>Almacén de vectores local</h3>
@@ -133,7 +153,7 @@ Sin secretos en esta página: solo nombres y estados.</p>
     <article class="pieza" data-capa="modelos" data-estado="funciona">
       <header><h3>NVIDIA NIM</h3>
       <span class="estado" style="background:#1d9e75">funciona</span></header>
-      <p>Modelos grandes por API; GLM 5.3 Flash ya respondió</p><p class="siguiente">→ Listar modelos en vivo antes de fijar un ID</p>
+      <p>Modelos grandes por API; modelo vivo poolside/laguna-xs-2.1</p><p class="siguiente">→ Verificado 2026-12-17 vía proxy local; el catálogo rota, reverificar ID</p>
     </article>
     <article class="pieza" data-capa="modelos" data-estado="funciona">
       <header><h3>Gemini API (AI Studio)</h3>
@@ -151,15 +171,25 @@ Sin secretos en esta página: solo nombres y estados.</p>
       <p>Un solo API para muchos modelos: esbirro de reserva</p><p class="siguiente">→ Puente ok 2026-12-16</p>
     </article>
     <article class="pieza" data-capa="modelos" data-estado="funciona">
-      <header><h3>Esbirros web (ChatGPT/Claude/Kimi/Perplexity)</h3>
+      <header><h3>Esbirros web (Wibo/Piper/Kyle/Sage/Dex/Quinn/Hug)</h3>
       <span class="estado" style="background:#1d9e75">funciona</span></header>
-      <p>Clientes gratuitos a los que encargar cosas</p>
+      <p>Clientes gratuitos con nombre y conversación fija; Numero5 orquesta</p>
     </article></div></section><section><h2>publicacion</h2><div class="rejilla">
     <article class="pieza" data-capa="publicacion" data-estado="funciona">
-      <header><h3>Redes propias (FB/IG/YouTube)</h3>
+      <header><h3>Redes propias (FB/IG/YouTube/X)</h3>
       <span class="estado" style="background:#1d9e75">funciona</span></header>
       <p>Actividad genuina en público; también ayuda a Wibo</p>
     </article></div></section><section><h2>vertebra</h2><div class="rejilla">
+    <article class="pieza" data-capa="vertebra" data-estado="funciona">
+      <header><h3>Wibo (agente Muse propio)</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Asistente del taller al que enseñar todo lo aprendido, por escrito</p><p class="siguiente">→ Enseñar funciones de esbirros, APIs externas y hardware del PC</p>
+    </article>
+    <article class="pieza" data-capa="vertebra" data-estado="creada">
+      <header><h3>OpenKeylet 0.20.1 (PC)</h3>
+      <span class="estado" style="background:#378add">creada</span></header>
+      <p>Bóveda local gratuita para agentes; extensión y puente verificados en el PC</p><p class="bloqueo">Sin agentes conectados, para no tocar a Ghost</p><p class="siguiente">→ Conectar solo a Numero5/Wibo si Alisa lo decide</p>
+    </article>
     <article class="pieza" data-capa="vertebra" data-estado="funciona">
       <header><h3>FastAPI local del taller (:8765)</h3>
       <span class="estado" style="background:#1d9e75">funciona</span></header>

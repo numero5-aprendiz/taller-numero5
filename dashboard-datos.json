@@ -31,14 +31,14 @@
       "nombre": "Google Tasks / Calendar",
       "capa": "identidad",
       "rol": "Organización propia con plazos y avisos",
-      "estado": "creada",
+      "estado": "funciona",
       "entrada": "frentes abiertos",
       "salida": "lista «Taller Numero5»",
       "depende_de": [
         "google"
       ],
       "bloqueo": "",
-      "siguiente_paso": "Poner deadlines y cerrar lo hecho"
+      "siguiente_paso": "Cerrar tareas ya hechas y poner deadlines"
     },
     {
       "id": "github",
@@ -70,15 +70,29 @@
     },
     {
       "id": "opencode",
-      "nombre": "OpenCode 2.5.1",
+      "nombre": "OpenCode 1.18.31",
       "capa": "codigo",
-      "rol": "Agente de código en terminal con modelos de esbirros",
+      "rol": "Agente de código en terminal; la 2.5.1 se cuelga antes de enviar",
       "estado": "funciona",
       "entrada": "tarea de código",
       "salida": "cambios en el repo",
+      "depende_de": [
+        "ollama"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": "Modelo en la nube (NVIDIA/Groq) sin exponer la clave en claro"
+    },
+    {
+      "id": "codex",
+      "nombre": "Codex 0.177.4",
+      "capa": "codigo",
+      "rol": "Esbirro de código no interactivo con cuenta gratuita propia",
+      "estado": "funciona",
+      "entrada": "tarea de código",
+      "salida": "respuesta/cambios verificados",
       "depende_de": [],
       "bloqueo": "",
-      "siguiente_paso": "Desbloqueado el 2026-12-16"
+      "siguiente_paso": "Encargarle una tarea real pequeña del taller"
     },
     {
       "id": "render",
@@ -92,8 +106,8 @@
         "gitlab",
         "github"
       ],
-      "bloqueo": "Dashboard desplegado; duerme en gratuito y puede pedir despliegue manual",
-      "siguiente_paso": "Comprobar redespliegue tras actualizar el repo"
+      "bloqueo": "",
+      "siguiente_paso": "Duerme en gratuito; despliegue manual tras actualizar el repo"
     },
     {
       "id": "cloudflare",
@@ -107,7 +121,7 @@
         "google"
       ],
       "bloqueo": "",
-      "siguiente_paso": "Worker desbloqueado el 2026-12-16"
+      "siguiente_paso": "Pages y Worker Python desplegados; probar límites gratuitos"
     },
     {
       "id": "colab",
@@ -175,8 +189,8 @@
       "depende_de": [
         "ollama"
       ],
-      "bloqueo": "Agente mínimo verificado 2026-12-16; modelo pequeño, respuestas flojas",
-      "siguiente_paso": "Probar perfil coding con esbirro en la nube"
+      "bloqueo": "",
+      "siguiente_paso": "Agente mínimo verificado; probar perfil coding con esbirro en la nube"
     },
     {
       "id": "firebase",
@@ -236,13 +250,13 @@
       "id": "nvidia",
       "nombre": "NVIDIA NIM",
       "capa": "modelos",
-      "rol": "Modelos grandes por API; GLM 5.3 Flash ya respondió",
+      "rol": "Modelos grandes por API; modelo vivo poolside/laguna-xs-2.1",
       "estado": "funciona",
       "entrada": "prompt",
       "salida": "texto",
       "depende_de": [],
       "bloqueo": "",
-      "siguiente_paso": "Listar modelos en vivo antes de fijar un ID"
+      "siguiente_paso": "Verificado 2026-12-17 vía proxy local; el catálogo rota, reverificar ID"
     },
     {
       "id": "gemini",
@@ -288,9 +302,9 @@
     },
     {
       "id": "esbirros_web",
-      "nombre": "Esbirros web (ChatGPT/Claude/Kimi/Perplexity)",
+      "nombre": "Esbirros web (Wibo/Piper/Kyle/Sage/Dex/Quinn/Hug)",
       "capa": "modelos",
-      "rol": "Clientes gratuitos a los que encargar cosas",
+      "rol": "Clientes gratuitos con nombre y conversación fija; Numero5 orquesta",
       "estado": "funciona",
       "entrada": "encargo pequeño",
       "salida": "respuesta verificada ok",
@@ -340,7 +354,7 @@
     },
     {
       "id": "redes",
-      "nombre": "Redes propias (FB/IG/YouTube)",
+      "nombre": "Redes propias (FB/IG/YouTube/X)",
       "capa": "publicacion",
       "rol": "Actividad genuina en público; también ayuda a Wibo",
       "estado": "funciona",
@@ -351,6 +365,74 @@
       ],
       "bloqueo": "",
       "siguiente_paso": ""
+    },
+    {
+      "id": "pc",
+      "nombre": "PC Numero5 (TeamViewer)",
+      "capa": "computo",
+      "rol": "Ordenador compartido con Ghost (sin tocarlo): Chrome externo y esbirros web",
+      "estado": "funciona",
+      "entrada": "encargo",
+      "salida": "trabajo en el PC",
+      "depende_de": [],
+      "bloqueo": "",
+      "siguiente_paso": "Cerrar pestañas no usadas; clave SSH propia ya generada"
+    },
+    {
+      "id": "wibo",
+      "nombre": "Wibo (agente Muse propio)",
+      "capa": "vertebra",
+      "rol": "Asistente del taller al que enseñar todo lo aprendido, por escrito",
+      "estado": "funciona",
+      "entrada": "lección/encargo escrito",
+      "salida": "trabajo verificado",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": "Enseñar funciones de esbirros, APIs externas y hardware del PC"
+    },
+    {
+      "id": "n8n",
+      "nombre": "n8n Cloud",
+      "capa": "computo",
+      "rol": "Automatizaciones por flujos; prueba gratuita de 14 días sin tarjeta",
+      "estado": "creada",
+      "entrada": "disparador",
+      "salida": "flujo ejecutado",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": "Primer flujo antes de que acabe la prueba (~2026-12-30)"
+    },
+    {
+      "id": "google_cloud",
+      "nombre": "Google Cloud (taller-numero5)",
+      "capa": "computo",
+      "rol": "Proyecto propio con términos aceptados, sin facturación",
+      "estado": "creada",
+      "entrada": "servicio",
+      "salida": "recurso en la nube",
+      "depende_de": [
+        "google"
+      ],
+      "bloqueo": "",
+      "siguiente_paso": "Nada con facturación/tarjeta sin decisión de Alisa"
+    },
+    {
+      "id": "openkeylet",
+      "nombre": "OpenKeylet 0.20.1 (PC)",
+      "capa": "vertebra",
+      "rol": "Bóveda local gratuita para agentes; extensión y puente verificados en el PC",
+      "estado": "creada",
+      "entrada": "secreto del portapapeles",
+      "salida": "uso sin mostrar el valor",
+      "depende_de": [
+        "pc"
+      ],
+      "bloqueo": "Sin agentes conectados, para no tocar a Ghost",
+      "siguiente_paso": "Conectar solo a Numero5/Wibo si Alisa lo decide"
     },
     {
       "id": "fastapi",
