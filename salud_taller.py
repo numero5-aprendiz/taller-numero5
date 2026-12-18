@@ -2,7 +2,9 @@
 
 Verifica, sin secretos y sin red:
 - que las páginas públicas existen y no están vacías;
-- que la vértebra importa y declara piezas;
+- que la vértebra importa, declara piezas y su validación
+  (`resumen()["errores"]`: ids duplicados, dependencias rotas,
+  «funciona» con bloqueo, flujos con pasos inexistentes) sale vacía;
 - que ningún archivo de texto del repo contiene patrones
   evidentes de secreto (claves privadas, tokens conocidos).
 """
@@ -34,22 +36,24 @@ def main() -> int:
         piezas = len(v.PIEZAS)
         if piezas == 0:
             fallos.append("la vértebra no declara piezas")
+        for error in v.resumen()["errores"]:
+            fallos.append(f"vértebra: {error}")
     except Exception as exc:  # noqa: BLE001
         piezas = 0
         fallos.append(f"vertebra_taller no importa: {exc}")
-    patron = re.compile("|".join(PATRONES_SECRETO))
-    for ruta in RAIZ.rglob("*"):
-        if ruta.is_file() and ruta.suffix in EXTENSIONES and ruta.name != "salud_taller.py":
-            if patron.search(ruta.read_text(encoding="utf-8", errors="ignore")):
-                fallos.append(f"posible secreto en {ruta.relative_to(RAIZ)}")
-    if fallos:
+        patron = re.compile("|".join(PATRONES_SECRETO))
+        for ruta in RAIZ.rglob("*"):
+            if ruta.is_file() and ruta.suffix in EXTENSIONES and ruta.name != "salud_taller.py":
+                if patron.search(ruta.read_text(encoding="utf-8", errors="ignore")):
+                    fallos.append(f"posible secreto en {ruta.relative_to(RAIZ)}")
+        if fallos:
         print("SALUD: FALLO")
         for fallo in fallos:
             print("-", fallo)
         return 1
-    print(f"SALUD: ok — {piezas} piezas en la vértebra, "
-          f"{len(PAGINAS)} páginas presentes, sin secretos evidentes")
-    return 0
+        print(f"SALUD: ok — {piezas} piezas en la vértebra, "
+              f"{len(PAGINAS)} páginas presentes, sin secretos evidentes")
+        return 0
 
 
 if __name__ == "__main__":
