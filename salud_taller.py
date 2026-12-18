@@ -47,10 +47,10 @@ def main() -> int:
                 if patron.search(ruta.read_text(encoding="utf-8", errors="ignore")):
                     fallos.append(f"posible secreto en {ruta.relative_to(RAIZ)}")
         if fallos:
-        print("SALUD: FALLO")
-        for fallo in fallos:
-            print("-", fallo)
-        return 1
+            print("SALUD: FALLO")
+            for fallo in fallos:
+                print("-", fallo)
+            return 1
         print(f"SALUD: ok — {piezas} piezas en la vértebra, "
               f"{len(PAGINAS)} páginas presentes, sin secretos evidentes")
         return 0
