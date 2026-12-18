@@ -53,7 +53,7 @@ def main() -> int:
         return 1
     print(f"SALUD: ok — {piezas} piezas en la vértebra, "
           f"{len(PAGINAS)} páginas presentes, sin secretos evidentes")
-        return 0
+    return 0
 
 
 if __name__ == "__main__":
