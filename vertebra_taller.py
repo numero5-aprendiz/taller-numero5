@@ -154,9 +154,11 @@ PIEZAS: tuple[Pieza, ...] = (
           ("google",)),
     Pieza("comfyui", "ComfyUI (CPU)", "creacion",
           "Generación de imagen local, lenta sin GPU",
-          "creada", "prompt/flujo", "imagen",
-          (), "Arranca; falta primera generación pequeña",
-          "Primera generación pequeña y salida a Drive"),
+          "funciona", "prompt/flujo", "imagen",
+          (), "",
+          "Primera generación ok 2026-12-20 (SD1.5 fp16, 256x256, "
+          "8 pasos, ~130 s); siguiente: 512x512 o GPU de Colab y "
+          "salida a Drive"),
     Pieza("xtts", "XTTS (coqui-tts)", "creacion",
           "Voz local; pesos y primera prueba pendientes (licencia no comercial)",
           "creada", "texto + referencia con permiso", "audio",

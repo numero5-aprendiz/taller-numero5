@@ -333,12 +333,12 @@
       "nombre": "ComfyUI (CPU)",
       "capa": "creacion",
       "rol": "Generación de imagen local, lenta sin GPU",
-      "estado": "creada",
+      "estado": "funciona",
       "entrada": "prompt/flujo",
       "salida": "imagen",
       "depende_de": [],
-      "bloqueo": "Arranca; falta primera generación pequeña",
-      "siguiente_paso": "Primera generación pequeña y salida a Drive"
+      "bloqueo": "",
+      "siguiente_paso": "Primera generación ok 2026-12-20 (SD1.5 fp16, 256x256, 8 pasos, ~130 s); siguiente: 512x512 o GPU de Colab y salida a Drive"
     },
     {
       "id": "xtts",
