@@ -65,8 +65,8 @@
       "depende_de": [
         "google"
       ],
-      "bloqueo": "Grupo numero5-aprendiz creado 2026-12-16; sin proyecto espejo",
-      "siguiente_paso": "Crear proyecto espejo del taller y primer pipeline"
+      "bloqueo": "Proyecto privado taller-numero5 con espejo subido 2026-12-20; pipeline bloqueado: GitLab pide verificar cuenta por SMS",
+      "siguiente_paso": "Verificar cuenta GitLab por SMS (decisión de Alisa) y relanzar pipeline"
     },
     {
       "id": "opencode",
@@ -197,14 +197,14 @@
       "nombre": "Firebase (taller-numero5, Spark)",
       "capa": "datos",
       "rol": "Auth + Firestore tiempo real + hosting, 0 USD/mes",
-      "estado": "creada",
+      "estado": "funciona",
       "entrada": "app web",
       "salida": "datos en tiempo real",
       "depende_de": [
         "google"
       ],
       "bloqueo": "",
-      "siguiente_paso": "Primera colección de prueba"
+      "siguiente_paso": "Firestore eur3 en modo bloqueado, colección eventos_taller verificada 2026-12-21; siguiente: lectura con reglas/Auth"
     },
     {
       "id": "supabase",

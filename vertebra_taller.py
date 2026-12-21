@@ -68,8 +68,8 @@ PIEZAS: tuple[Pieza, ...] = (
     Pieza("gitlab", "GitLab", "codigo",
           "Repo + CI/CD: probar y construir antes de desplegar",
           "creada", "código", "pipeline verde",
-          ("google",), "Grupo numero5-aprendiz creado 2026-12-16; sin proyecto espejo",
-          "Crear proyecto espejo del taller y primer pipeline"),
+          ("google",), "Proyecto privado taller-numero5 con espejo subido 2026-12-20; pipeline bloqueado: GitLab pide verificar cuenta por SMS",
+          "Verificar cuenta GitLab por SMS (decisión de Alisa) y relanzar pipeline"),
     Pieza("opencode", "OpenCode 1.18.31", "codigo",
           "Agente de código en terminal; la 2.5.1 se cuelga antes de enviar",
           "funciona", "tarea de código", "cambios en el repo",
@@ -113,8 +113,10 @@ PIEZAS: tuple[Pieza, ...] = (
     # --- Datos ------------------------------------------------------------
     Pieza("firebase", "Firebase (taller-numero5, Spark)", "datos",
           "Auth + Firestore tiempo real + hosting, 0 USD/mes",
-          "creada", "app web", "datos en tiempo real",
-          ("google",), "", "Primera colección de prueba"),
+          "funciona", "app web", "datos en tiempo real",
+          ("google",), "",
+          "Firestore eur3 en modo bloqueado, colección eventos_taller "
+          "verificada 2026-12-21; siguiente: lectura con reglas/Auth"),
     Pieza("supabase", "Supabase (taller-numero5)", "datos",
           "Postgres + auth + storage gratis: datos relacionales",
           "funciona", "app", "tablas y consultas SQL",
