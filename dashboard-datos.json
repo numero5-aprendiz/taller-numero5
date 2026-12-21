@@ -344,13 +344,13 @@
       "id": "xtts",
       "nombre": "XTTS (coqui-tts)",
       "capa": "creacion",
-      "rol": "Voz local; pesos y primera prueba pendientes (licencia no comercial)",
-      "estado": "creada",
+      "rol": "Voz local verificada 2026-12-21: pesos XTTS v2 en caché HF (~1,9 GB), TTS 0.28.0 en venv propio, voz integrada (58 voces) genera 5,7 s de audio en ~112 s CPU; clonado solo con permiso expreso (licencia no comercial)",
+      "estado": "funciona",
       "entrada": "texto + referencia con permiso",
       "salida": "audio",
       "depende_de": [],
-      "bloqueo": "Pesos sin descargar",
-      "siguiente_paso": "Descargar pesos y probar con voz de ejemplo"
+      "bloqueo": "",
+      "siguiente_paso": "Usar voces integradas para Radio Taller; clonado solo con permiso"
     },
     {
       "id": "redes",

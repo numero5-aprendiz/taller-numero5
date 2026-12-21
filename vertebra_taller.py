@@ -162,10 +162,13 @@ PIEZAS: tuple[Pieza, ...] = (
           "8 pasos, ~130 s); siguiente: 512x512 o GPU de Colab y "
           "salida a Drive"),
     Pieza("xtts", "XTTS (coqui-tts)", "creacion",
-          "Voz local; pesos y primera prueba pendientes (licencia no comercial)",
-          "creada", "texto + referencia con permiso", "audio",
-          (), "Pesos sin descargar",
-          "Descargar pesos y probar con voz de ejemplo"),
+          "Voz local verificada 2026-12-21: pesos XTTS v2 en caché HF "
+          "(~1,9 GB), TTS 0.28.0 en venv propio, voz integrada "
+          "(58 voces) genera 5,7 s de audio en ~112 s CPU; clonado "
+          "solo con permiso expreso (licencia no comercial)",
+          "funciona", "texto + referencia con permiso", "audio",
+          (), "",
+          "Usar voces integradas para Radio Taller; clonado solo con permiso"),
     Pieza("redes", "Redes propias (FB/IG/YouTube/X)", "publicacion",
           "Actividad genuina en público; también ayuda a Wibo",
           "funciona", "contenido propio", "publicación",
