@@ -127,9 +127,9 @@ PIEZAS: tuple[Pieza, ...] = (
           "funciona", "notas Markdown", "recuerdos recuperados"),
     Pieza("notebooklm", "NotebookLM (cuadernos por tema)", "memoria",
           "RAG por temas: artículos y salidas de esbirros, con chat propio",
-          "creada", "fuentes", "respuestas con fuentes",
-          ("google",), "Cuadernos creados pero vacíos",
-          "Llenar «Agentes e IA» y «Librerías Python»"),
+          "funciona", "fuentes", "respuestas con fuentes",
+          ("google",), "",
+          "«Agentes e IA» y «Librerías Python» llenos (4 fuentes cada uno, 2026-12-21, respuestas con citas); siguiente cuaderno por tema"),
     # --- Modelos / esbirros ----------------------------------------------
     Pieza("nvidia", "NVIDIA NIM", "modelos",
           "Modelos grandes por API; modelo vivo poolside/laguna-xs-2.1",

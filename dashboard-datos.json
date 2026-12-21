@@ -237,14 +237,14 @@
       "nombre": "NotebookLM (cuadernos por tema)",
       "capa": "memoria",
       "rol": "RAG por temas: artículos y salidas de esbirros, con chat propio",
-      "estado": "creada",
+      "estado": "funciona",
       "entrada": "fuentes",
       "salida": "respuestas con fuentes",
       "depende_de": [
         "google"
       ],
-      "bloqueo": "Cuadernos creados pero vacíos",
-      "siguiente_paso": "Llenar «Agentes e IA» y «Librerías Python»"
+      "bloqueo": "",
+      "siguiente_paso": "«Agentes e IA» y «Librerías Python» llenos (4 fuentes cada uno, 2026-12-21, respuestas con citas); siguiente cuaderno por tema"
     },
     {
       "id": "nvidia",
