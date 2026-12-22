@@ -15,6 +15,18 @@ def raiz():
 def mapa():
     return resumen()
 
+@app.get("/resumen")
+def resumen_compacto():
+    """Resumen corto para que otros aprendices lo consuman sin parsear listas."""
+    r = resumen()
+    return {
+        "piezas": r["piezas"],
+        "funcionando": len(r["funcionando"]),
+        "bloqueadas": [b["id"] for b in r["bloqueadas"]],
+        "flujos": len(r["flujos"]),
+        "errores": len(r["errores"]),
+    }
+
 @app.get("/salud")
 def salud():
     return {"ok": True, "soy": "Numero5"}
