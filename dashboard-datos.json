@@ -403,8 +403,8 @@
       "depende_de": [
         "google"
       ],
-      "bloqueo": "",
-      "siguiente_paso": "Primer flujo antes de que acabe la prueba (~2026-12-30)"
+      "bloqueo": "Login rechazado 2026-12-22: la credencial guardada no vale en n8n (sin Continue with Google); flujo listo para importar en n8n-primer-flujo.json",
+      "siguiente_paso": "Corregir credencial por tarjeta segura e importar/ejecutar el flujo antes de que acabe la prueba (~2026-12-30)"
     },
     {
       "id": "google_cloud",
