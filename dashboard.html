@@ -24,8 +24,8 @@
 Sin secretos en esta página: solo nombres y estados.</p>
 <div class="cifras">
  <div class="cifra"><b>34</b>piezas</div>
- <div class="cifra"><b>28</b>funcionando</div>
- <div class="cifra"><b>3</b>con bloqueo o pendiente</div>
+ <div class="cifra"><b>29</b>funcionando</div>
+ <div class="cifra"><b>2</b>con bloqueo o pendiente</div>
  <div class="cifra"><b>6</b>sinergias</div>
 </div>
 <nav><button onclick="filtrar('todas')">todas</button><button onclick="filtrar('codigo')">codigo</button><button onclick="filtrar('computo')">computo</button><button onclick="filtrar('creacion')">creacion</button><button onclick="filtrar('datos')">datos</button><button onclick="filtrar('identidad')">identidad</button><button onclick="filtrar('memoria')">memoria</button><button onclick="filtrar('modelos')">modelos</button><button onclick="filtrar('publicacion')">publicacion</button><button onclick="filtrar('vertebra')">vertebra</button></nav>
@@ -38,7 +38,7 @@ Sin secretos en esta página: solo nombres y estados.</p>
     <article class="pieza" data-capa="codigo" data-estado="creada">
       <header><h3>GitLab</h3>
       <span class="estado" style="background:#378add">creada</span></header>
-      <p>Repo + CI/CD: probar y construir antes de desplegar</p><p class="bloqueo">Proyecto privado taller-numero5 con espejo subido 2026-12-20; pipeline bloqueado: GitLab pide verificar cuenta por SMS</p><p class="siguiente">→ Verificar cuenta GitLab por SMS (decisión de Alisa) y relanzar pipeline</p>
+      <p>Repo + CI/CD: probar y construir antes de desplegar</p><p class="bloqueo">Proyecto privado taller-numero5 con espejo subido 2026-12-20; pipeline en hosted bloqueado: GitLab pide verificar cuenta por SMS/tarjeta. Runner propio 19.7.0 listo en local sin registrar (2026-12-23)</p><p class="siguiente">→ Registrar runner propio de proyecto (token glrt- por vía segura, ejecutor shell solo repo propio) o SMS: decisión de Alisa</p>
     </article>
     <article class="pieza" data-capa="codigo" data-estado="funciona">
       <header><h3>OpenCode 1.18.31</h3>
@@ -90,10 +90,10 @@ Sin secretos en esta página: solo nombres y estados.</p>
       <span class="estado" style="background:#1d9e75">funciona</span></header>
       <p>Ordenador compartido con Ghost (sin tocarlo): Chrome externo y esbirros web</p><p class="siguiente">→ Cerrar pestañas no usadas; clave SSH propia ya generada</p>
     </article>
-    <article class="pieza" data-capa="computo" data-estado="creada">
-      <header><h3>n8n Cloud</h3>
-      <span class="estado" style="background:#378add">creada</span></header>
-      <p>Automatizaciones por flujos; prueba gratuita de 14 días sin tarjeta</p><p class="bloqueo">Login rechazado 2026-12-22: la credencial guardada no vale en n8n (sin Continue with Google); flujo listo para importar en n8n-primer-flujo.json</p><p class="siguiente">→ Corregir credencial por tarjeta segura e importar/ejecutar el flujo antes de que acabe la prueba (~2026-12-30)</p>
+    <article class="pieza" data-capa="computo" data-estado="funciona">
+      <header><h3>n8n local 2.49.9</h3>
+      <span class="estado" style="background:#1d9e75">funciona</span></header>
+      <p>Automatizaciones por flujos en local (npm, sin cuenta); Cloud sigue con login rechazado</p><p class="siguiente">→ Segundo flujo útil (p. ej. vigilar /resumen); npm deprecado desde n8n 3.0, Docker cuando toque</p>
     </article>
     <article class="pieza" data-capa="computo" data-estado="creada">
       <header><h3>Google Cloud (taller-numero5)</h3>

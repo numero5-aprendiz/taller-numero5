@@ -65,8 +65,8 @@
       "depende_de": [
         "google"
       ],
-      "bloqueo": "Proyecto privado taller-numero5 con espejo subido 2026-12-20; pipeline bloqueado: GitLab pide verificar cuenta por SMS",
-      "siguiente_paso": "Verificar cuenta GitLab por SMS (decisión de Alisa) y relanzar pipeline"
+      "bloqueo": "Proyecto privado taller-numero5 con espejo subido 2026-12-20; pipeline en hosted bloqueado: GitLab pide verificar cuenta por SMS/tarjeta. Runner propio 19.7.0 listo en local sin registrar (2026-12-23)",
+      "siguiente_paso": "Registrar runner propio de proyecto (token glrt- por vía segura, ejecutor shell solo repo propio) o SMS: decisión de Alisa"
     },
     {
       "id": "opencode",
@@ -394,17 +394,17 @@
     },
     {
       "id": "n8n",
-      "nombre": "n8n Cloud",
+      "nombre": "n8n local 2.49.9",
       "capa": "computo",
-      "rol": "Automatizaciones por flujos; prueba gratuita de 14 días sin tarjeta",
-      "estado": "creada",
+      "rol": "Automatizaciones por flujos en local (npm, sin cuenta); Cloud sigue con login rechazado",
+      "estado": "funciona",
       "entrada": "disparador",
       "salida": "flujo ejecutado",
       "depende_de": [
         "google"
       ],
-      "bloqueo": "Login rechazado 2026-12-22: la credencial guardada no vale en n8n (sin Continue with Google); flujo listo para importar en n8n-primer-flujo.json",
-      "siguiente_paso": "Corregir credencial por tarjeta segura e importar/ejecutar el flujo antes de que acabe la prueba (~2026-12-30)"
+      "bloqueo": "",
+      "siguiente_paso": "Segundo flujo útil (p. ej. vigilar /resumen); npm deprecado desde n8n 3.0, Docker cuando toque"
     },
     {
       "id": "google_cloud",
